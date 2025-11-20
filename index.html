@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDULLA OBLONGATA  | Pravilo Četiri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-pink: #ff2ebd;
+            --metallic-gold: #d4af37;
+            --holo-teal: #39ffd1;
+            --midnight: #0a0a0f;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 46, 189, 0.3);
+        }
+
+        body {
+            background-color: var(--midnight);
+            color: #ffffff;
+            font-family: 'Exo 2', sans-serif;
+            font-size: 19px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .tech-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--metallic-gold);
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 5px var(--neon-pink); }
+            50% { box-shadow: 0 0 20px var(--neon-pink), 0 0 10px var(--holo-teal); }
+            100% { box-shadow: 0 0 5px var(--neon-pink); }
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        /* Classes */
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: var(--holo-teal);
+            box-shadow: 0 0 15px rgba(57, 255, 209, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .text-gradient-main {
+            background: linear-gradient(90deg, var(--neon-pink), var(--metallic-gold), var(--holo-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradientMove 5s linear infinite;
+        }
+
+        .text-gold { color: var(--metallic-gold); }
+        .text-pink { color: var(--neon-pink); }
+        .text-teal { color: var(--holo-teal); }
+
+        .border-gradient {
+            border-image: linear-gradient(to right, var(--neon-pink), var(--holo-teal)) 1;
+        }
+
+        .hologram-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hologram-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(57, 255, 209, 0.05) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        #brain-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        .case-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .case-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+        
+        .case-card:hover::before {
+            left: 100%;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Neural Network Canvas -->
+    <canvas id="brain-canvas"></canvas>
+
+    <!-- Header / Hero Section -->
+    <header class="min-h-screen flex flex-col justify-center items-center relative px-4 text-center hologram-container">
+        <div class="absolute top-0 left-0 w-full p-6 flex justify-between items-center z-20">
+            <div class="text-2xl font-bold tracking-widest text-white flex items-center gap-2">
+                <i data-lucide="brain-circuit" class="text-pink-500"></i> NEURO<span class="text-teal-400">LOGIC</span>
+            </div>
+            <div class="text-xs tracking-[0.3em] text-gold-500 border border-yellow-600 px-3 py-1 rounded-full">
+                SYSTEM ONLINE
+            </div>
+        </div>
+
+        <div class="z-10 animate-[float_6s_ease-in-out_infinite]">
+            <h1 class="text-6xl md:text-8xl font-black mb-4 tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 filter drop-shadow-[0_0_10px_rgba(255,46,189,0.5)]">
+                MEDULLA OBLONGATA
+            </h1>
+            <h2 class="text-2xl md:text-4xl font-bold text-white mb-8 tracking-widest uppercase border-b-2 border-teal-400 inline-block pb-2">
+                Pravilo Četiri
+            </h2>
+            <p class="text-xl md:text-2xl text-gray-300 mt-4 font-light flex items-center justify-center gap-4">
+                <span class="flex items-center gap-2"><i data-lucide="eye" class="text-teal-400"></i> Pokreti Očiju</span>
+                <span class="text-pink-500 font-bold">+</span>
+                <span class="flex items-center gap-2"><i data-lucide="message-circle" class="text-gold-500"></i> Jezik</span>
+                <span class="text-pink-500 font-bold">+</span>
+                <span class="flex items-center gap-2"><i data-lucide="cpu" class="text-pink-500"></i> Mozak</span>
+            </p>
+        </div>
+
+        <div class="absolute bottom-10 animate-bounce">
+            <i data-lucide="chevron-down" class="w-10 h-10 text-teal-400"></i>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-24 relative z-10">
+
+        <!-- Section 1: The Four Nerves -->
+        <section>
+            <div class="flex items-center gap-4 mb-10">
+                <div class="h-px bg-teal-400 flex-grow"></div>
+                <h3 class="text-3xl font-bold text-teal-400 tracking-wider">CRANIAL NERVES</h3>
+                <div class="h-px bg-teal-400 flex-grow"></div>
+            </div>
+
+            <div class="text-center mb-12">
+                <p class="text-2xl font-light">Upravlja četiri čisto motorna moždana živca:</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-panel p-6 rounded-xl border-t-4 border-pink-500 text-center group">
+                    <div class="mb-4 flex justify-center group-hover:scale-110 transition-transform">
+                        <div class="w-12 h-12 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-500 border border-pink-500">III</div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Oculomotorni</h4>
+                    <div class="text-xs text-gray-400 uppercase tracking-widest">CN III</div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel p-6 rounded-xl border-t-4 border-yellow-500 text-center group">
+                    <div class="mb-4 flex justify-center group-hover:scale-110 transition-transform">
+                        <div class="w-12 h-12 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-500 border border-yellow-500">IV</div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Trohlearni</h4>
+                    <div class="text-xs text-gray-400 uppercase tracking-widest">CN IV</div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel p-6 rounded-xl border-t-4 border-teal-500 text-center group">
+                    <div class="mb-4 flex justify-center group-hover:scale-110 transition-transform">
+                        <div class="w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center text-teal-500 border border-teal-500">VI</div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Abducentni</h4>
+                    <div class="text-xs text-gray-400 uppercase tracking-widest">CN VI</div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-panel p-6 rounded-xl border-t-4 border-purple-500 text-center group">
+                    <div class="mb-4 flex justify-center group-hover:scale-110 transition-transform">
+                        <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-500 border border-purple-500">XII</div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Hipoglosalni</h4>
+                    <div class="text-xs text-gray-400 uppercase tracking-widest">CN XII</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Deep Dive & Logic -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 glass-panel p-8 rounded-2xl border-l-4 border-gold-500 relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 text-9xl opacity-5 text-white rotate-12 font-bold">DATA</div>
+                
+                <h3 class="text-2xl font-bold text-gold mb-6 flex items-center gap-3">
+                    <i data-lucide="database" class="w-6 h-6"></i> 
+                    <span class="text-gold">Prevod + proširenje</span> 
+                    <span class="text-xs bg-gray-800 text-gray-300 px-2 py-1 rounded border border-gray-600">NEUROLOGY CORE</span>
+                </h3>
+                
+                <ul class="space-y-4 text-lg font-light">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="activity" class="w-5 h-5 text-teal-400 mt-1 flex-shrink-0"></i>
+                        <span>Sva četiri jedra ovih živaca nalaze se u <strong class="text-teal-400">srednjoj liniji</strong> moždanog stabla.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="dna" class="w-5 h-5 text-pink-500 mt-1 flex-shrink-0"></i>
+                        <span>Embriološki potiču iz <strong class="text-pink-500">somatskog motornog kolumnarnog</strong> sistema.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-gold mt-1 flex-shrink-0"></i>
+                        <span>Svi su čisto motorni i kontrolišu voljne pokrete očiju i jezika.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="network" class="w-5 h-5 text-purple-400 mt-1 flex-shrink-0"></i>
+                        <span>Internim vlaknima (posebno kroz <strong>MLF</strong> – medijalni longitudinalni fascikulus) povezani su zarad precizne koordinacije pogleda i orijentacije 👀🧠.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 3D decorative element placeholder -->
+            <div class="glass-panel rounded-2xl flex items-center justify-center relative p-4">
+                 <div class="absolute inset-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1559757175-5700dde675bc?q=80&w=2831&auto=format&fit=crop')] bg-cover bg-center mix-blend-overlay"></div>
+                 <div class="text-center z-10">
+                    <i data-lucide="scan-face" class="w-24 h-24 text-teal-400 mx-auto mb-4 animate-pulse"></i>
+                    <div class="text-xs tracking-[0.5em] text-pink-500">SCANNING MIDLINE</div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Must Know (Critical Alert) -->
+        <section class="glass-panel p-1 rounded-xl bg-gradient-to-r from-yellow-600 via-yellow-500 to-yellow-600 shadow-[0_0_30px_rgba(212,175,55,0.2)]">
+            <div class="bg-[#0a0a0f] rounded-lg p-8 h-full">
+                <div class="flex items-center gap-3 mb-8 border-b border-gray-800 pb-4">
+                    <i data-lucide="star" class="text-yellow-500 fill-yellow-500 w-8 h-8"></i>
+                    <h3 class="text-3xl font-bold text-white">MUST-KNOW ZA NEUROLOGA</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-1 h-full bg-pink-500 rounded-full"></div>
+                            <div>
+                                <p class="font-bold text-pink-400 text-sm mb-1">SINDROMI MOŽDANOG STABLA</p>
+                                <p>Lesija u moždanom stablu → <span class="text-white font-semibold border-b border-pink-500">ipsilateralna</span> slabost očnih mišića + <span class="text-white font-semibold border-b border-pink-500">kontralateralna</span> hemipareza (alternantni sindromi).</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-1 h-full bg-teal-400 rounded-full"></div>
+                            <div>
+                                <p class="font-bold text-teal-400 text-sm mb-1">MLF LEZIJA</p>
+                                <p>Daje <strong>INO (internuklearnu oftalmoplegiju)</strong> – najčešće MS u mladih, moždani udar u starijih.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-1 h-full bg-purple-500 rounded-full"></div>
+                            <div>
+                                <p class="font-bold text-purple-400 text-sm mb-1">CN XII PATOLOGIJA</p>
+                                <p>CN XII lezija → devijacija jezika ka strani lezije (LMN) ili suprotno (UMN).</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 bg-red-900/20 p-3 rounded border border-red-500/30">
+                            <div class="w-1 h-full bg-red-500 rounded-full"></div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <i data-lucide="alert-triangle" class="w-4 h-4 text-red-500"></i>
+                                    <p class="font-bold text-red-500 text-sm">CRITICAL ALERT</p>
+                                </div>
+                                <p class="text-red-100">CN III lezija sa proširenom zenicom = kompresivna aneurizma PCA/posterior communicating artery – <strong>neurološka hitnost ⚠️</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Mini Cases -->
+        <section>
+            <div class="flex items-center justify-between mb-10">
+                <h3 class="text-3xl font-bold text-white flex items-center gap-3">
+                    <i data-lucide="flask-conical" class="text-pink-500"></i>
+                    MINI KLINIČKI SLUČAJEVI
+                </h3>
+                <span class="text-xs border border-gray-700 px-2 py-1 rounded text-gray-500">BRZA NEUROLOGIJA</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Case 1 -->
+                <div class="glass-panel p-6 rounded-xl case-card hover:bg-white/5 cursor-pointer group">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-lg font-bold text-teal-400 group-hover:text-white transition-colors">🩺 Slučaj 1 – “Pogled koji beži”</h4>
+                        <i data-lucide="file-digit" class="text-gray-600"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4 border-l-2 border-teal-900 pl-3">
+                        Pacijent dolazi sa dvoslikama. Na pregledu: pri pokušaju pogleda u levu stranu – desno oko aduktuje uredno, ali levo ne može da abducira. Nema nistagmusa.
+                    </p>
+                    <div class="bg-black/40 p-3 rounded border border-teal-500/30">
+                        <p class="text-teal-300 text-sm"><strong>👉 Dijagnoza:</strong> Lezija levog CN VI (nucleus abducentis) → paraliza m. rectus lateralis.</p>
+                        <p class="text-gray-400 text-xs mt-1">👀 Uzrok: mikroangiopatija kod dijabetesa.</p>
+                    </div>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="glass-panel p-6 rounded-xl case-card hover:bg-white/5 cursor-pointer group">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-lg font-bold text-pink-400 group-hover:text-white transition-colors">🩺 Slučaj 2 – Učestala dvoslika</h4>
+                        <i data-lucide="file-digit" class="text-gray-600"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4 border-l-2 border-pink-900 pl-3">
+                        Pacijentkinja 29 god, epizode “nepraćenja pogleda”. Pri pokušaju pogleda u desno: desno oko abducira sa nistagmusom, levo ne aduktira.
+                    </p>
+                    <div class="bg-black/40 p-3 rounded border border-pink-500/30">
+                        <p class="text-pink-300 text-sm"><strong>👉 Internuklearna oftalmoplegija (INO)</strong> – lezija MLF-a.</p>
+                        <p class="text-gray-400 text-xs mt-1">🧠 Najčešći uzrok: multipla skleroza.</p>
+                    </div>
+                </div>
+
+                <!-- Case 3 -->
+                <div class="glass-panel p-6 rounded-xl case-card hover:bg-white/5 cursor-pointer group border-red-500/20 border">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-lg font-bold text-red-400 group-hover:text-white transition-colors">🩺 Slučaj 3 – “Palo kapak”</h4>
+                        <i data-lucide="siren" class="text-red-500 animate-pulse"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4 border-l-2 border-red-900 pl-3">
+                        Pacijent sa jakom glavoboljom, spušten kapak, oka “napolju i dole”, proširena zenica koja ne reaguje.
+                    </p>
+                    <div class="bg-black/40 p-3 rounded border border-red-500/50 shadow-[0_0_10px_rgba(239,68,68,0.1)]">
+                        <p class="text-red-300 text-sm"><strong>👉 Komprimovana CN III</strong> – najčešće PCom aneurizma.</p>
+                        <p class="text-red-400 font-bold text-xs mt-1 uppercase tracking-wider">⚠️ Hitno CT angio!</p>
+                    </div>
+                </div>
+
+                <!-- Case 4 -->
+                <div class="glass-panel p-6 rounded-xl case-card hover:bg-white/5 cursor-pointer group">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-lg font-bold text-yellow-400 group-hover:text-white transition-colors">🩺 Slučaj 4 – Jezik “beži u stranu”</h4>
+                        <i data-lucide="file-digit" class="text-gray-600"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4 border-l-2 border-yellow-900 pl-3">
+                        Pacijent posle moždanog udara. Pri isplazivanju jezika – devijacija u desno, uz laganu disartriju.
+                    </p>
+                    <div class="bg-black/40 p-3 rounded border border-yellow-500/30">
+                        <p class="text-yellow-300 text-sm"><strong>👉 Desna perif. lezija CN XII</strong> → jezik ide ka strani lezije.</p>
+                        <p class="text-gray-400 text-xs mt-1">👅 Često povezano sa infarktom u meduli (Wallenberg+, Dejerine).</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative mt-20 border-t border-gray-800 bg-black/80 backdrop-blur-lg py-10 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoNTcsIDI1NSwgMjA5LCAwLjEpIi8+PC9zdmc+')] opacity-20"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 relative z-10 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <h2 class="text-2xl font-bold text-white tracking-widest font-orbitron">NEURO<span class="text-pink-500">LOGIC</span></h2>
+                <p class="text-xs text-gray-500 mt-1">ADVANCED MEDICAL EDUCATION INTERFACE</p>
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="#" class="text-gray-500 hover:text-teal-400 transition-colors"><i data-lucide="globe"></i></a>
+                <a href="#" class="text-gray-500 hover:text-pink-500 transition-colors"><i data-lucide="share-2"></i></a>
+                <a href="#" class="text-gray-500 hover:text-gold transition-colors"><i data-lucide="database"></i></a>
+            </div>
+        </div>
+        
+        <!-- Glowing line at bottom -->
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-pink-500 via-gold to-teal-400"></div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Canvas Particle System for Neural Background
+        const canvas = document.getElementById('brain-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2;
+                // Random color from palette
+                const colors = ['#ff2ebd', '#d4af37', '#39ffd1', '#ffffff'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0) this.x = width;
+                if (this.x > width) this.x = 0;
+                if (this.y < 0) this.y = height;
+                if (this.y > height) this.y = 0;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            // Number of particles based on screen size
+            const count = Math.floor((width * height) / 15000);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw connections
+            ctx.lineWidth = 0.2;
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                
+                // Connect nearby particles
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 100) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(57, 255, 209, ${1 - dist/100})`;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            resize();
+            initParticles();
+        });
+
+        // Start
+        resize();
+        initParticles();
+        animate();
+
+    </script>
+</body>
+</html>
